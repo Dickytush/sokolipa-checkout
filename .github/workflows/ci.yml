@@ -67,3 +67,16 @@ jobs:
 
       - name: Run PHPCS
         run: vendor/bin/phpcs --report-full --report-summary
+
+  plugin-check:
+    name: WordPress Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and extract the release package
+        run: |
+          bash bin/build-zip.sh
+          unzip -q dist/sokolipa-checkout.zip -d dist
+      - uses: wordpress/plugin-check-action@v1.1.9
+        with:
+          build-dir: dist/sokolipa-checkout
